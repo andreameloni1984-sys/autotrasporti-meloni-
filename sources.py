@@ -11,5 +11,12 @@ SOURCES = [
     {"name":"MASE","url":"https://www.mase.gov.it/","discovery_urls":["https://www.mase.gov.it/"]},
     {"name":"Gazzetta Ufficiale","url":"https://www.gazzettaufficiale.it/","discovery_urls":["https://www.gazzettaufficiale.it/"]},
     {"name":"Confartigianato Trasporti","url":"https://www.confartigianato.it/","discovery_urls":["https://www.confartigianato.it/"]},
-    {"name":"CNA","url":"https://www.cna.it/","discovery_urls":["https://www.cna.it/"]}
+    {"name":"CNA","url":"https://www.cna.it/","discovery_urls":["https://www.cna.it/"]},
+    # Nazionali, specifiche dell'autotrasporto
+    {"name":"Albo Autotrasporto","url":"https://www.alboautotrasporto.it/","priority":True,"discovery_urls":["https://www.alboautotrasporto.it/"]},
+    {"name":"Invitalia","url":"https://www.invitalia.it/","discovery_urls":["https://www.invitalia.it/cosa-facciamo/rafforziamo-le-imprese"]},
+    {"name":"ANITA","url":"https://www.anita.it/","discovery_urls":["https://www.anita.it/"]},
+    # Stampa di settore: spesso annuncia bandi e scadenze prima dei siti ufficiali
+    {"name":"Uomini e Trasporti","url":"https://www.uominietrasporti.it/","discovery_urls":["https://www.uominietrasporti.it/"]},
+    {"name":"TrasportoEuropa","url":"https://www.trasportoeuropa.it/","discovery_urls":["https://www.trasportoeuropa.it/"]}
 ]

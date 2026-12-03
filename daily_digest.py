@@ -9,7 +9,7 @@ from alerts import send_message
 STATE_PATH = "data/daily_seen.json"
 
 CATEGORY_LABELS = {
-    "news": "📰 NEWS", "contributi": "💶 CONTRIBUTI", "incentivi": "🎯 INCENTIVI",
+    "cisterne": "🛢️ CISTERNE E SFARINATI", "news": "📰 NEWS", "contributi": "💶 CONTRIBUTI", "incentivi": "🎯 INCENTIVI",
     "bandi": "📋 BANDI", "finanziamenti": "🏦 FINANZIAMENTI", "gasolio": "⛽ GASOLIO",
     "mezzi": "🚚 MEZZI", "immobili": "🏗️ IMMOBILI", "energia": "⚡ ENERGIA",
     "normative": "⚖️ NORMATIVE", "sardegna": "🏝️ SARDEGNA", "scadenze": "⏰ SCADENZE",

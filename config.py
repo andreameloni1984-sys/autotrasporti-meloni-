@@ -15,8 +15,29 @@ MIN_RELEVANCE_SCORE = int(
 )
 
 KEYWORDS = {
+    # L'attività: trasporto in cisterna di sfarinati e cereali (merci alimentari sfuse)
+    "cisterne": [
+        "cisterna",
+        "cisterne",
+        "silos",
+        "sfarinati",
+        "farine",
+        "cereali",
+        "mangimi",
+        "pulverulent",
+        "merci sfuse",
+        "rinfusa",
+        "trasporto alimentare",
+        "merci pericolose adr"
+    ],
+
     "autotrasporto": [
         "autotrasporto",
+        "autotrasportatori",
+        "albo degli autotrasportatori",
+        "albo autotrasporto",
+        "trasporto merci su strada",
+        "trasporto stradale",
         "trasporto merci",
         "trasportatore",
         "conto terzi",
@@ -147,6 +168,7 @@ KEYWORDS = {
 }
 
 MAIN_CATEGORIES = {
+    "cisterne": ["cisterna", "cisterne", "silos", "sfarinati", "cereali", "mangimi", "pulverulent", "rinfusa"],
     "news": ["articolo", "articoli", "news", "notizia", "notizie", "novità", "aggiornamento"],
     "contributi": ["contributo", "contributi", "fondo perduto", "contributo a fondo perduto"],
     "incentivi": ["incentivo", "incentivi", "agevolazione", "agevolazioni", "ecobonus", "bonus"],
@@ -162,6 +184,7 @@ MAIN_CATEGORIES = {
 }
 
 CATEGORY_LABELS = {
+    "cisterne": "🛢️ CISTERNE E SFARINATI",
     "news": "📰 NEWS",
     "contributi": "💶 CONTRIBUTI",
     "incentivi": "🎯 INCENTIVI",
