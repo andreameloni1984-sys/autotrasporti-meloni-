@@ -85,16 +85,18 @@ def main():
         errors = get_last_scan_errors()
         current = _current_rows()
         fresh = [row for row in current if previous.get(row[6]) != _fingerprint(row)]
-        # Salva sempre lo stato completo per il confronto del giorno successivo.
-        _save_state(current)
         message = build_daily_digest(fresh, errors)
     except Exception as exc:
+        current = None
         message = (
             "🚛 AUTOTRASPORTI MELONI — ANALISI GIORNALIERA\n\n"
             f"❌ Analisi non completata: {type(exc).__name__}: {exc}"
         )
     if not send_message(message):
         raise SystemExit("Invio Telegram fallito.")
+    if current is not None:
+        # Lo stato si salva solo dopo l'invio: se Telegram fallisce, domani le novità ricompaiono.
+        _save_state(current)
     print("Analisi giornaliera inviata a Telegram.")
 
 if __name__ == "__main__":
