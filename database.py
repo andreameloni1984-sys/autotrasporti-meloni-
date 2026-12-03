@@ -40,7 +40,16 @@ def add_opportunity(title,url,source,categories,score,published_date="",deadline
         conn.commit()
         inserted=True
     except sqlite3.IntegrityError:
-        inserted=False
+        # Stesso link già visto: aggiorna i dati (es. scadenza o stato cambiati) e,
+        # se è cambiato qualcosa di importante, lo rimette tra gli avvisi da inviare.
+        row=conn.execute("SELECT deadline,status,benefit FROM opportunities WHERE url=?",(url,)).fetchone()
+        changed=row is not None and (row[0] or "",row[1] or "",row[2] or "")!=(deadline or "",status or "",benefit or "")
+        conn.execute("""UPDATE opportunities SET title=?,source=?,categories=?,score=?,deadline=?,status=?,
+                        benefit=?,requirements=?,main_category=?,notified=CASE WHEN ? THEN 0 ELSE notified END
+                        WHERE url=?""",
+                     (title,source,",".join(categories),score,deadline,status,benefit,requirements,main_category,changed,url))
+        conn.commit()
+        inserted=changed
     conn.close()
     return inserted
 
